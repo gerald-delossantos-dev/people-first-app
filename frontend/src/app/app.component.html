@@ -1,0 +1,33 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">◆</div><div><h1>PeopleFirst</h1><p>Grow together</p></div></div>
+    <nav><button *ngFor="let item of navItems; let i = index" [class.active]="i === 0"><span>{{ i === 0 ? '⌂' : i === 1 ? '◷' : i === 2 ? '▱' : i === 3 ? '✪' : '◇' }}</span>{{ item }}</button></nav>
+    <div class="kudos"><span>⭐</span><strong>Give Kudos</strong><small>Appreciate your peers</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="search">⌕ Search employees, goals, feedback...</div><div class="profile"><span>🔔</span><span>?</span><div class="avatar">SJ</div><div><strong>Sarah Johnson</strong><small>HR Manager</small></div></div></header>
+
+    <section class="hero"><div><p>Good morning, Sarah! 👋</p><h2>Let's build a culture of growth and recognition.</h2><span>Empower your people. Measure what matters.</span></div><div class="hero-art">🙌</div></section>
+
+    <ng-container *ngIf="dashboard as d; else state">
+      <section class="metrics"><article *ngFor="let metric of d.metrics" class="metric"><div class="metric-icon {{metric.tone}}">{{ metric.icon }}</div><div><small>{{ metric.label }}</small><h3>{{ metric.value }} <em>{{ metric.change }}</em></h3><p>vs last month</p></div></article></section>
+
+      <section class="grid">
+        <article class="card large"><div class="card-head"><div><h3>Measure what matters</h3><p>Track progress on company, team and individual goals.</p></div><button>View all OKRs</button></div><div class="tabs"><span>Company OKRs</span><span>Team OKRs</span><span>My OKRs</span></div><div class="okr" *ngFor="let okr of d.okrs"><div class="okr-icon {{okr.tone}}">{{okr.icon}}</div><div class="grow"><strong>{{okr.title}}</strong><small>{{okr.subtitle}}</small></div><b>{{okr.progress}}%</b><div class="bar"><i [style.width.%]="okr.progress" class="{{okr.tone}}"></i></div><em>{{okr.status}}</em></div></article>
+
+        <article class="card"><div class="card-head"><h3>Employee feedback</h3><button>View all</button></div><div class="feedback"><div class="score"><h2>{{d.feedbackScore}} ⭐</h2><p>Overall score</p><small>↑ {{d.feedbackChange}} vs last month</small></div><div class="summary"><div *ngFor="let row of d.feedbackSummary"><span>{{row.label}}</span><div><i [style.width.%]="row.percentage" class="{{row.tone}}"></i></div><b>{{row.count}}</b></div></div></div><h4>Recent feedback</h4><div class="quote"><div class="avatar light">{{d.recentFeedback.initials}}</div><p><strong>{{d.recentFeedback.author}}</strong><small>{{d.recentFeedback.timeAgo}} · {{d.recentFeedback.team}}</small></p><q>{{d.recentFeedback.message}}</q></div></article>
+
+        <article class="card"><div class="card-head"><h3>Recent recognitions</h3><button>View all</button></div><div class="recognition"><div class="photo">{{d.recognition.avatar}}</div><p><strong>{{d.recognition.employee}}</strong><small>{{d.recognition.team}}</small></p><span>Recognized by <b>{{d.recognition.recognizedBy}}</b><small>{{d.recognition.timeAgo}}</small></span><blockquote>{{d.recognition.message}}</blockquote><div class="badge-mini">🛡</div></div></article>
+
+        <article class="card"><div class="card-head"><h3>Employee badges</h3><button>View all</button></div><div class="badges"><div *ngFor="let badge of d.badges"><div class="badge {{badge.tone}}">{{badge.icon}}</div><strong>{{badge.name}}</strong></div></div><p class="center">🎉 Congrats! <b>{{d.badgesThisMonth}}</b> badges awarded this month</p></article>
+
+        <article class="card"><div class="card-head"><h3>Announcements</h3><button>View all</button></div><div class="announcement"><div>📣</div><p><strong>{{d.announcement.title}}</strong><span>{{d.announcement.description}}</span></p><label>{{d.announcement.tag}}</label><small>{{d.announcement.timeAgo}}</small></div></article>
+
+        <article class="card"><div class="card-head"><h3>Upcoming events</h3><button>View calendar</button></div><div class="event"><div class="date">{{d.upcomingEvent.date}}</div><p><strong>{{d.upcomingEvent.title}}</strong><span>{{d.upcomingEvent.time}}</span></p><button>{{d.upcomingEvent.action}}</button></div></article>
+      </section>
+    </ng-container>
+
+    <ng-template #state><div class="empty">{{ loading ? 'Loading dashboard...' : 'Unable to load dashboard. Please start the .NET API.' }}</div></ng-template>
+  </main>
+</div>
